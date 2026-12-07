@@ -127,15 +127,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-  const submit = (e) => {
-    e.preventDefault()
-    const subject = encodeURIComponent(`Website enquiry from ${form.name}`)
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nInterested in: ${form.need}\n\nMessage:\n${form.message}`
-    )
-    window.location.href = `mailto:sales@gogemai.com?subject=${subject}&body=${body}`
-    setSent(true)
-  }
+
 
   return (
     <div id="top">
@@ -279,7 +271,7 @@ function App() {
               <div className="contact-points"><span><Check size={15}/> A practical first conversation</span><span><Check size={15}/> Ideas tailored to your workflow</span></div>
               <div className="contact-email"><Mail size={16}/> sales@gogemai.com</div>
             </div>
-            <form className="contact-form" onSubmit={submit}>
+            <div className="contact-form">
               <div className="form-heading"><b>Tell us a little about your business</b><small>Fields marked * a            <div className="contact-form contact-social">
               <div className="form-heading"><b>Prefer to chat directly?</b><small>Send us your enquiry through our Facebook Page.</small></div>
               <p>Message our page and continue the conversation on WhatsApp using the contact option connected to it.</p>
