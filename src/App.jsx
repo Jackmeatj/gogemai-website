@@ -125,9 +125,6 @@ function SectionHeading({ eyebrow, title, text, centered = false }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', company: '', need: 'Lead generation & sales automation', message: '' })
-  const [sent, setSent] = useState(false)
-
   const closeMenu = () => setMenuOpen(false)
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
   const submit = (e) => {
@@ -136,7 +133,7 @@ function App() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nInterested in: ${form.need}\n\nMessage:\n${form.message}`
     )
-    window.location.href = `mailto:hello@gogemai.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:sales@gogemai.com?subject=${subject}&body=${body}`
     setSent(true)
   }
 
@@ -280,40 +277,17 @@ function App() {
               <h2>Ready to make your next move <span>smarter?</span></h2>
               <p>Tell us where your team spends too much time or where opportunities are slipping through. We'll start with the problem, not a pile of tools.</p>
               <div className="contact-points"><span><Check size={15}/> A practical first conversation</span><span><Check size={15}/> Ideas tailored to your workflow</span></div>
-              <div className="contact-email"><Mail size={16}/> hello@gogemai.com</div>
+              <div className="contact-email"><Mail size={16}/> sales@gogemai.com</div>
             </div>
             <form className="contact-form" onSubmit={submit}>
-              <div className="form-heading"><b>Tell us a little about your business</b><small>Fields marked * are required.</small></div>
-              <div className="form-row">
-                <label>Your name *<input name="name" value={form.name} onChange={update} placeholder="Jane Smith" required /></label>
-                <label>Work email *<input name="email" type="email" value={form.email} onChange={update} placeholder="jane@company.com" required /></label>
-              </div>
-              <label>Company<input name="company" value={form.company} onChange={update} placeholder="Your company" /></label>
-              <label>What would you like help with?
-                <select name="need" value={form.need} onChange={update}>
-                  <option>Lead generation & sales automation</option>
-                  <option>AI customer support</option>
-                  <option>Content & social media</option>
-                  <option>Email & campaign automation</option>
-                  <option>SEO & website optimization</option>
-                  <option>Workflow integration</option>
-                  <option>Not sure yet</option>
-                </select>
-              </label>
-              <label>What's the biggest opportunity or challenge?<textarea name="message" value={form.message} onChange={update} placeholder="Tell us what you'd like to improve..." rows="3" /></label>
-              <button className="button button-primary form-submit" type="submit">Send enquiry <ArrowUpRight size={16}/></button>
-              {sent && <small className="form-feedback">Your email app should open with your enquiry. If it doesn't, write to hello@gogemai.com.</small>}
-              <small className="form-privacy">This demo form uses your email app to prepare a message. No information is stored on this website.</small>
-            </form>
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <div className="container footer-main">
-          <div className="footer-brand"><Logo/><p>Smarter marketing and connected workflows for businesses ready to grow.</p></div>
+              <div className="form-heading"><b>Tell us a little about your business</b><small>Fields marked * a            <div className="contact-form contact-social">
+              <div className="form-heading"><b>Prefer to chat directly?</b><small>Send us your enquiry through our Facebook Page.</small></div>
+              <p>Message our page and continue the conversation on WhatsApp using the contact option connected to it.</p>
+              <a className="button button-primary form-submit" href="https://www.facebook.com/profile.php?id=61597450615217" target="_blank" rel="noopener noreferrer">Message us on Facebook <ArrowUpRight size={16}/></a>
+              <small className="form-privacy">You'll be taken to our Facebook Page. WhatsApp availability depends on the contact options configured on that page.</small>
+            </div>rand"><Logo/><p>Smarter marketing and connected workflows for businesses ready to grow.</p></div>
           <div className="footer-links"><b>Explore</b><a href="#services">Services</a><a href="#solutions">Solutions</a><a href="#process">How it works</a></div>
-          <div className="footer-links"><b>Get in touch</b><a href="mailto:hello@gogemai.com">hello@gogemai.com</a><a href="#contact">Start a conversation</a></div>
+          <div className="footer-links"><b>Get in touch</b><a href="mailto:sales@gogemai.com">sales@gogemai.com</a><a href="#contact">Start a conversation</a></div>
           <a className="back-top" href="#top">Back to top <ArrowUpRight size={15}/></a>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} GOGEM AI. All rights reserved.</span><span>Brand identity and service details are provisional.</span></div>
