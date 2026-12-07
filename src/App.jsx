@@ -271,13 +271,20 @@ function App() {
               <div className="contact-points"><span><Check size={15}/> A practical first conversation</span><span><Check size={15}/> Ideas tailored to your workflow</span></div>
               <div className="contact-email"><Mail size={16}/> sales@gogemai.com</div>
             </div>
-            <div className="contact-form">
-              <div className="form-heading"><b>Tell us a little about your business</b><small>Fields marked * a            <div className="contact-form contact-social">
+            <div className="contact-form contact-social">
               <div className="form-heading"><b>Prefer to chat directly?</b><small>Send us your enquiry through our Facebook Page.</small></div>
               <p>Message our page and continue the conversation on WhatsApp using the contact option connected to it.</p>
               <a className="button button-primary form-submit" href="https://www.facebook.com/profile.php?id=61597450615217" target="_blank" rel="noopener noreferrer">Message us on Facebook <ArrowUpRight size={16}/></a>
               <small className="form-privacy">You'll be taken to our Facebook Page. WhatsApp availability depends on the contact options configured on that page.</small>
-            </div>rand"><Logo/><p>Smarter marketing and connected workflows for businesses ready to grow.</p></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-main">
+          <div className="footer-brand"><Logo/><p>Smarter marketing and connected workflows for businesses ready to grow.</p></div>
           <div className="footer-links"><b>Explore</b><a href="#services">Services</a><a href="#solutions">Solutions</a><a href="#process">How it works</a></div>
           <div className="footer-links"><b>Get in touch</b><a href="mailto:sales@gogemai.com">sales@gogemai.com</a><a href="#contact">Start a conversation</a></div>
           <a className="back-top" href="#top">Back to top <ArrowUpRight size={15}/></a>
