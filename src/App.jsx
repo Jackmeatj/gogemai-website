@@ -125,8 +125,22 @@ function SectionHeading({ eyebrow, title, text, centered = false }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [form, setForm] = useState({ name: '', email: '', company: '', message: '' })
   const closeMenu = () => setMenuOpen(false)
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const sendEnquiry = (e) => {
+    e.preventDefault()
+    const message = [
+      'Hello GOGEM AI, I would like to make an enquiry.',
+      '',
+      'Name: ' + form.name,
+      'Email: ' + form.email,
+      'Company: ' + (form.company || 'Not provided'),
+      'Enquiry: ' + form.message,
+    ].join('\\n')
+    const whatsappUrl = 'https://wa.me/919819315368?text=' + encodeURIComponent(message)
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+  }
 
 
   return (
@@ -271,12 +285,17 @@ function App() {
               <div className="contact-points"><span><Check size={15}/> A practical first conversation</span><span><Check size={15}/> Ideas tailored to your workflow</span></div>
               <div className="contact-email"><Mail size={16}/> sales@gogemai.com</div>
             </div>
-            <div className="contact-form contact-social">
-              <div className="form-heading"><b>Prefer to chat directly?</b><small>Send us your enquiry through our Facebook Page.</small></div>
-              <p>Message our page and continue the conversation on WhatsApp using the contact option connected to it.</p>
-              <a className="button button-primary form-submit" href="https://www.facebook.com/profile.php?id=61597450615217" target="_blank" rel="noopener noreferrer">Message us on Facebook <ArrowUpRight size={16}/></a>
-              <small className="form-privacy">You'll be taken to our Facebook Page. WhatsApp availability depends on the contact options configured on that page.</small>
-            </div>
+            <form className="contact-form" onSubmit={sendEnquiry}>
+              <div className="form-heading"><b>Tell us what you need</b><small>Complete the form and continue in WhatsApp to send your enquiry.</small></div>
+              <div className="form-row">
+                <label>Your name<input name="name" value={form.name} onChange={update} placeholder="Your full name" required /></label>
+                <label>Email address<input type="email" name="email" value={form.email} onChange={update} placeholder="you@company.com" required /></label>
+              </div>
+              <label>Company name <span>(optional)</span><input name="company" value={form.company} onChange={update} placeholder="Your company" /></label>
+              <label>How can we help?<textarea name="message" value={form.message} onChange={update} placeholder="Tell us a little about your goals or the process you'd like to improve..." rows="4" required /></label>
+              <button className="button button-primary form-submit" type="submit">Send enquiry on WhatsApp <MessageCircle size={16}/></button>
+              <small className="form-privacy">Your details will be added to a WhatsApp message. Review it and press Send in WhatsApp to submit your enquiry.</small>
+            </form>
           </div>
         </section>
 
