@@ -128,18 +128,27 @@ function App() {
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' })
   const closeMenu = () => setMenuOpen(false)
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
-  const sendEnquiry = (e) => {
+  const [submitting, setSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState('')
+  const sendEnquiry = async (e) => {
     e.preventDefault()
-    const message = [
-      'Hello GOGEM AI, I would like to make an enquiry.',
-      '',
-      'Name: ' + form.name,
-      'Email: ' + form.email,
-      'Company: ' + (form.company || 'Not provided'),
-      'Enquiry: ' + form.message,
-    ].join('\\n')
-    const whatsappUrl = 'https://wa.me/919819315368?text=' + encodeURIComponent(message)
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    setSubmitting(true)
+    setSubmitStatus('')
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(result.error || 'We could not send your enquiry. Please try again.')
+      setSubmitStatus('Thank you! Your enquiry has been sent. We will get back to you soon.')
+      setForm({ name: '', email: '', company: '', message: '' })
+    } catch (error) {
+      setSubmitStatus(error.message || 'Something went wrong. Please try again or email sales@gogemai.com.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
 
@@ -286,15 +295,15 @@ function App() {
               <div className="contact-email"><Mail size={16}/> sales@gogemai.com</div>
             </div>
             <form className="contact-form" onSubmit={sendEnquiry}>
-              <div className="form-heading"><b>Tell us what you need</b><small>Complete the form and continue in WhatsApp to send your enquiry.</small></div>
+              <div className="form-heading"><b>Tell us what you need</b><small>Complete the form and we'll receive your enquiry by email.</small></div>
               <div className="form-row">
                 <label>Your name<input name="name" value={form.name} onChange={update} placeholder="Your full name" required /></label>
                 <label>Email address<input type="email" name="email" value={form.email} onChange={update} placeholder="you@company.com" required /></label>
               </div>
               <label>Company name <span>(optional)</span><input name="company" value={form.company} onChange={update} placeholder="Your company" /></label>
               <label>How can we help?<textarea name="message" value={form.message} onChange={update} placeholder="Tell us a little about your goals or the process you'd like to improve..." rows="4" required /></label>
-              <button className="button button-primary form-submit" type="submit">Send enquiry on WhatsApp <MessageCircle size={16}/></button>
-              <small className="form-privacy">Your details will be added to a WhatsApp message. Review it and press Send in WhatsApp to submit your enquiry.</small>
+              <button className="button button-primary form-submit" type="submit" disabled={submitting}>{submitting ? 'Sending enquiry...' : 'Send enquiry'} <Send size={16}/></button>
+              <small className="form-privacy" role="status" aria-live="polite">{submitStatus || 'Your details are sent securely to our enquiry inbox.'}</small>
             </form>
           </div>
         </section>
