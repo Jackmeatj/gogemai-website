@@ -50,7 +50,7 @@ export default async function handler(req, res) {
           '',
           'Enquiry:',
           message,
-        ].join('\\n'),
+        ].join('\n'),
       }),
     })
 
