@@ -38,7 +38,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         from: 'GOGEM AI Website <enquiries@gogemai.com>',
-        to: ['sales@gogemai.com'],
+        to: ['customer.support@gogemai.com'],
         reply_to: email,
         subject: `New website enquiry from ${name}`,
         text: [
